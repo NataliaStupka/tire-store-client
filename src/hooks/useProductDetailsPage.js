@@ -15,8 +15,9 @@ export const useProductDetailsPage = () => {
 
   // ---------- ROUTER STATE ------------ //
   const { tireId, productId } = useParams();
-  // console.log(`Деталі про шину id - ${tireId}.`);
-  const id = productId || tireId;
+  
+  const rawParam = productId || tireId; //отримує весь рядок з адреси браузера ("shyna-michelin-225-45-6901d90b77d619b6a541d7ea")
+  const id = rawParam ? rawParam.split('-').pop() : null //розрізає рядок, .pop() забирає останній елемент з списку, 
 
   const location = useLocation();
 

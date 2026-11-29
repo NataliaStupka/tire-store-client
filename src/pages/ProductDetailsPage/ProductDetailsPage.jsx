@@ -7,6 +7,7 @@ import LoaderComponent from "../../components/Loader/Loader";
 import { useProductDetailsPage } from "../../hooks/useProductDetailsPage";
 
 import { Seo } from "../../components/Seo/Seo";
+import { createProductSlug } from "../../utils/createProductSlug"; // seo
 
 export const ProductDetailsPage = () => {
   const { product, isTire, isRim, isLoading, isError, goBackLink } =
@@ -47,6 +48,8 @@ export const ProductDetailsPage = () => {
     instock,
   } = product;
 
+  const productSlug = createProductSlug(product)
+
   //відображає поле "Виробник" лише якщо воно є
   // const isProducer = !!product.producer;
 
@@ -79,7 +82,7 @@ const seoProductSchema = {
     }),
     offers: {
       "@type": "Offer",
-      url: `https://tire-store-client.vercel.app/product/${_id}`, 
+      url: `https://tire-store-client.vercel.app/product/${productSlug}`, 
       // priceCurrency: "UAH",
       // price: price,
       availability: instock
@@ -94,7 +97,7 @@ const seoProductSchema = {
       <Seo
         title={seoTitle}
         description={seoDescription}
-        canonicalPath={`/product/${_id}`}
+        canonicalPath={`/product/${productSlug}`}
         image={image}
         schema={seoProductSchema}
       />

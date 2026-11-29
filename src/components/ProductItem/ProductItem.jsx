@@ -63,8 +63,8 @@ export const ProductItem = ({ product }) => {
       {/* location -  pathname, search, hash , та ін. */}
       {/* location.pathname - /category/agricultural - шлях, звідки прийшов */}
       <Link
-        // to={`/product/${_id}`}
-        to={routes.product(_id)}
+        // to={routes.product(_id)}
+        to={routes.product(product)} //передаємо {} для формування повного URL
         state={{ from: location.pathname }}
         className={s.link}
       >
