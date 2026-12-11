@@ -6,12 +6,17 @@ import LoaderComponent from "../../components/Loader/Loader";
 
 import { useProductDetailsPage } from "../../hooks/useProductDetailsPage";
 
+import { useSelector } from "react-redux";
+import { selectUserRole } from "../../redux/auth/selectors";
+
 import { Seo } from "../../components/Seo/Seo";
 import { createProductSlug } from "../../utils/createProductSlug"; // seo
 
 export const ProductDetailsPage = () => {
   const { product, isTire, isRim, isLoading, isError, goBackLink } =
     useProductDetailsPage();
+
+  const userRole = useSelector(selectUserRole);
 
   if (isLoading) {
     return <LoaderComponent />;
@@ -20,7 +25,7 @@ export const ProductDetailsPage = () => {
     return (
       <section className={s.details}>
         {/* Закриваємо помилкову картку від індексації */}
-        <Seo title='Товар не знайдено' noindex={true}/>
+        <Seo title="Товар не знайдено" noindex={true} />
 
         <div className={clsx("container", s.errorContainer)}>
           <Link to={goBackLink.current} className={s.goBack}>
@@ -37,6 +42,8 @@ export const ProductDetailsPage = () => {
     _id,
     title,
     price,
+    currency,
+    priceUah,
     image,
     producer,
     size,
@@ -48,26 +55,26 @@ export const ProductDetailsPage = () => {
     instock,
   } = product;
 
-  const productSlug = createProductSlug(product)
+  const productSlug = createProductSlug(product);
 
   //відображає поле "Виробник" лише якщо воно є
   // const isProducer = !!product.producer;
 
   // Формуємо красиву SEO-назву та опис під шину або диск
   const seoProductName = isTire
-   ? `Шина ${size || ""} ${modelTire || ""} ${producer || ""}`
-   .replace(/\s+/g, " ")  // прибирає зайві пробіли, залишає лише один пробіл
-   .trim() //обрізає випадкові пробіли на початку та в кінці
-  : `Диск R${size || ""} ${diskModel || ""} ${producer || ""}`
-  .replace(/\s+/g, " ")
-  .trim();
+    ? `Шина ${size || ""} ${modelTire || ""} ${producer || ""}`
+        .replace(/\s+/g, " ") // прибирає зайві пробіли, залишає лише один пробіл
+        .trim() //обрізає випадкові пробіли на початку та в кінці
+    : `Диск R${size || ""} ${diskModel || ""} ${producer || ""}`
+        .replace(/\s+/g, " ")
+        .trim();
 
-  const seoTitle = `Купити ${seoProductName} — ціна, характеристики`
+  const seoTitle = `Купити ${seoProductName} — ціна, характеристики`;
   // const seoDescription = `Замовити ${seoProductName} (${title}) в інтернет-магазині Tire Store. Ціна: ${price} грн. Доставка по Україні.`;
-     const seoDescription = `Замовити ${seoProductName} (${title}) в інтернет-магазині Tire Store. Офіційний дилер, допомога з підбором, доставка по Україні.`;
+  const seoDescription = `Замовити ${seoProductName} (${title}) в інтернет-магазині Tire Store. Офіційний дилер, допомога з підбором, доставка по Україні.`;
 
   // Schema.org для Google (ціна, валюта, бренд, наявність), паспорт товару
-const seoProductSchema = {
+  const seoProductSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: seoProductName,
@@ -82,9 +89,9 @@ const seoProductSchema = {
     }),
     offers: {
       "@type": "Offer",
-      url: `https://tire-store-client.vercel.app/product/${productSlug}`, 
-      // priceCurrency: "UAH",
-      // price: price,
+      url: `https://tire-store-client.vercel.app/product/${productSlug}`,
+      priceCurrency: "UAH",
+      price: priceUah,
       availability: instock
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
@@ -93,7 +100,7 @@ const seoProductSchema = {
 
   return (
     <section className={s.details}>
-    {/* Підключаємо SEO-теги та JSON-LD */}
+      {/* Підключаємо SEO-теги та JSON-LD */}
       <Seo
         title={seoTitle}
         description={seoDescription}
@@ -101,7 +108,6 @@ const seoProductSchema = {
         image={image}
         schema={seoProductSchema}
       />
-
 
       <div className={clsx("container", s.detailsInner)}>
         <Link to={goBackLink.current} className={s.goBack}>
@@ -136,13 +142,6 @@ const seoProductSchema = {
               </h1>
             )}
 
-            {/* <div className={s.availability}>
-              <span className={instock ? s.stockDot : s.stockDotUnavailable}>
-                {typeof instock === "boolean" && (
-                  <p>{instock ? "В наявності" : "Уточнюйте наявність"}</p>
-                )}
-              </span>
-            </div> */}
             {typeof instock === "boolean" && (
               <div className={s.availability}>
                 <span
@@ -155,9 +154,24 @@ const seoProductSchema = {
 
             <div className={s.priceBlock}>
               <span className={s.priceLabel}>Вартість:</span>
-              <p className={s.price}>
-                {price} {isTire ? "$" : "грн (з ПДВ)"}
-              </p>
+              {userRole === "admin" ? (
+                currency === "UAH" ? (
+                  <p className={s.price}>
+                    Ціна: {priceUah?.toLocaleString("uk-UA")} грн
+                  </p>
+                ) : (
+                  <div className={s.price}>
+                    <p>
+                      Ціна: {price} {currency || "USD"}
+                    </p>
+                    <p>У гривнях: {priceUah?.toLocaleString("uk-UA")} грн</p>
+                  </div>
+                )
+              ) : (
+                <p className={s.price}>
+                  Ціна: {priceUah?.toLocaleString("uk-UA")} грн
+                </p>
+              )}
             </div>
 
             <div className={s.specifications}>

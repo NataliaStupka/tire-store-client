@@ -27,7 +27,6 @@ const slice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(register.fulfilled, (state, { payload }) => {
-        // console.log("REGISTER-payload", payload);
         state.user = payload.user; // { name, email, role }
         //    state.user = {
         //      ...state.user,

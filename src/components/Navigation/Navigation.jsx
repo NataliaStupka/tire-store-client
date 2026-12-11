@@ -13,6 +13,8 @@ import Modal from "../Modal/Modal";
 import { useModal } from "../../hooks/useModal";
 import { selectUserRole } from "../../redux/auth/selectors";
 
+import { ExchangeRates } from "../ExchangeRates/ExchangeRates";
+
 const buildLinkClass = ({ isActive }) => clsx(s.link, { [s.active]: isActive });
 
 const Navigation = () => {
@@ -92,6 +94,8 @@ const Navigation = () => {
           </Modal>
         )}
       </div>
+
+      {userRole === "admin" && <ExchangeRates />}
 
       <div className={s.wrapNav}>
         <div className={s.pagesInHeader}>

@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import { catalogReducer } from "./catalog/slice";
 import { filterReducer } from "./filter/slice";
 import { authReducer } from "./auth/slice";
+import { exchangeRatesReducer } from "./exchangeRates/slice";
 
 //-- persist
 import {
@@ -41,6 +42,7 @@ export const store = configureStore({
     catalog: persistedCatalogReducer,
     filter: filterReducer,
     auth: persistedAuthReducer,
+    exchangeRates: exchangeRatesReducer,
   },
   //--persist
   middleware: (getDefaultMiddleware) =>

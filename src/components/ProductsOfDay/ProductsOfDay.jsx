@@ -8,7 +8,6 @@ export const ProductsOfDay = () => {
   const dispatch = useDispatch();
 
   const productsOfDay = useSelector(selectProductsOfDay);
-  console.log("?/?? ProdOfDay", productsOfDay.length);
 
   useEffect(() => {
     dispatch(fetchProductsOfDay());

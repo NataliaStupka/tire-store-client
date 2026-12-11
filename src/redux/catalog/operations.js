@@ -44,9 +44,7 @@ export const fetchProductById = createAsyncThunk(
   "catalog/fetchProductById",
   async (id, thunkAPI) => {
     try {
-      // console.log("Fetching product with id:", id); // Дебаґ
       const response = await tireApi.get(`/tires/${id}`);
-      console.log("Response data:", response.data); // Перевірка структури
       return response.data;
     } catch (err) {
       console.error("Fetch error:", err.response?.data || err.message);
@@ -61,7 +59,6 @@ export const fetchProductsOfDay = createAsyncThunk(
   async(_, thunkAPI) => {
     try {
       const response = await tireApi.get(`/tires?isProductOfDay=true`)
-      console.log ('⭐️', response.data.data.data)
       return response.data.data.data
     } catch (err) {
       return thunkAPI.rejectWithValue(err.response?.data?.message || err.message)
@@ -74,7 +71,6 @@ export const setProductOfDay = createAsyncThunk(
   async ({id, isProductOfDay}, thunkAPI) => {
     try { //PATCH надсилає на сервер лише поле isProductOfDay
 const response = await tireApi.patch(`/tires/${id}`, {isProductOfDay});
-console.log('operation-setProductOfDay:', response.data.data.tire)
 return response.data.data.tire //повертає оновлений товар для slice.js
     } catch (err) {
       return thunkAPI.rejectWithValue(
@@ -159,7 +155,6 @@ export const editProduct = createAsyncThunk(
       // ??? тут response.data.data? назва tire чи productc⁉️
       const updatedProduct = response.data.data?.tire; // ✅ оновлена шина (якщо бек повертає { data: {...} })
       if (updatedProduct) {
-        // console.log("🟢 Оновлюємо favoriteTires:", updatedProduct._id);
         dispatch(updateFavoriteProduct(updatedProduct));
       }
 

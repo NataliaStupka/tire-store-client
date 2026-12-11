@@ -100,8 +100,6 @@ const catalogSlice = createSlice({
       })
       .addCase(editProduct.fulfilled, (state, { payload }) => {
         const updatedProduct = payload.data; //оновлена шина
-        //const updatedProduct = payload.data?.tire; //????? чи так
-        console.log("updatedProduct перевірка:", updatedProduct);
 
         if (updatedProduct) {
           state.categoryResults = state.categoryResults.map((item) =>
@@ -137,13 +135,11 @@ const catalogSlice = createSlice({
 
       // ⭐️ fetch []
       .addCase(fetchProductsOfDay.fulfilled, (state, action) => {
-        console.log("⭐️ fetchProductsOfDay", action.payload);
         state.productsOfDay = action.payload;
       })
       // ⭐️ change
       .addCase(setProductOfDay.fulfilled, (state, action) => {
         const updatedProduct = action.payload;
-        console.log("⭐️ setProductOfDay", updatedProduct);
 
         if (!updatedProduct) return;
 

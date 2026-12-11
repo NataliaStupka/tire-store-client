@@ -38,13 +38,6 @@ const HomePage = () => {
   const location = useLocation();
   const dispatch = useDispatch();
 
-  // useEffect(() => {
-  //   console.log("🦊", location.pathname);
-  //   if (location.pathname === "/") {
-  //     dispatch(clearSearchResult());
-  //   }
-  // }, [location.pathname, dispatch]);
-
   useEffect(() => {
     dispatch(clearSearchResult());
   }, [dispatch]);

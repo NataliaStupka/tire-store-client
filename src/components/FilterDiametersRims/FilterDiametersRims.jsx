@@ -7,7 +7,7 @@ export const FilterDiametersRims = ({
   onSelect,
   onReset,
 }) => {
-  // console.log("???==DIM", rimsDiameters); // [13, 15.3, 15.5, 16, 17, 18, 20, 22.5]
+  // console.log("DIAM", rimsDiameters); // [13, 15.3, 15.5, 16, 17, 18, 20, 22.5]
   return (
     // фільтр діаметр диску на сторінці диски
     <div className={s.filterBlock}>

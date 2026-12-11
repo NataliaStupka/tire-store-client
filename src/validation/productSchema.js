@@ -19,6 +19,10 @@ export const getProductSchema = (formType = "create") =>
       .min(0, "Ціна не може бути від'ємною")
       .required("Обов’язкове поле"),
 
+    currency: Yup.string()
+      .oneOf(["USD", "EUR", "PLN", "UAH"], "Оберіть коректну валюту")
+      .required("Оберіть валюту"),
+
     size: Yup.string()
       .trim() // обрізає пробіли
       .required("Обов’язкове поле"),

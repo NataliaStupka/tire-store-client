@@ -6,6 +6,7 @@ export const EditProductForm = ({ product, onSubmit }) => {
     category: product.category || "",
     title: product.title || "",
     price: product.price || "",
+    currency: product.currency || "USD",
     size: product.size || "",
     producer: product.producer || "",
     modelTire: product.modelTire || "",

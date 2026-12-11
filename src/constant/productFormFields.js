@@ -3,6 +3,7 @@ export const REQUIRED_FIELDS = {
   category: true,
   title: true,
   price: true,
+  currency: true,
   size: true,
   instock: true,
 };

@@ -11,6 +11,7 @@ export const AddProductForm = ({ onClose }) => {
     category: "",
     title: "",
     price: "",
+    currency: "USD",
     size: "",
     producer: "",
     modelTire: "",
@@ -33,6 +34,7 @@ export const AddProductForm = ({ onClose }) => {
         category: values.category,
         title: values.title,
         price: Number(values.price),
+        currency: values.currency,
         size: values.size,
         producer: values.producer || "",
         modelTire: values.modelTire || "",
@@ -44,6 +46,7 @@ export const AddProductForm = ({ onClose }) => {
       };
 
       const formData = new FormData();
+
 
       // Додаємо всі поля з newProduct до FormData
       Object.entries(newProduct).forEach(([key, value]) => {

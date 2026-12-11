@@ -96,8 +96,28 @@ export const ProductForm = ({
 
             <div className={s.group}>
               {renderLabel("price", "Ціна")}
-              <Field className={s.input} type="number" name="price" />
+              <Field
+                className={s.input}
+                type="number"
+                name="price"
+                min="0"
+                step="0.01"
+              />
               <ErrorMessage name="price" component="span" className={s.error} />
+            </div>
+            <div className={s.group}>
+              {renderLabel("currency", "Валюта")}
+              <Field className={s.input} as="select" name="currency">
+                <option value="USD">USD — долар США</option>
+                <option value="EUR">EUR — євро</option>
+                <option value="PLN">PLN — польський злотий</option>
+                <option value="UAH">UAH — гривня</option>
+              </Field>
+              <ErrorMessage
+                name="currency"
+                component="span"
+                className={s.error}
+              />
             </div>
 
             <div className={s.group}>

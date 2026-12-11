@@ -13,13 +13,13 @@ import { useProductActions } from "../../hooks/useProductActions";
 
 import { routes } from "../../routes/routes";
 
-  const categoryTranslation = {
-    loader: "Шини для навантажувачів",
-    industrial: "Індустріальні шини",
-    agricultural: "Сільськогосподарські шини",
-    car: "Шини для легкових автомобілів",
-    rims: "Диски",
-  };
+const categoryTranslation = {
+  loader: "Шини для навантажувачів",
+  industrial: "Індустріальні шини",
+  agricultural: "Сільськогосподарські шини",
+  car: "Шини для легкових автомобілів",
+  rims: "Диски",
+};
 
 export const ProductItem = ({ product }) => {
   const {
@@ -35,8 +35,6 @@ export const ProductItem = ({ product }) => {
     closeModal,
   } = useProductActions(product);
 
-
-
   const location = useLocation();
 
   const userRole = useSelector(selectUserRole);
@@ -49,6 +47,9 @@ export const ProductItem = ({ product }) => {
     modelTire: model = "",
     producer,
     price,
+    currency,
+    priceUah,
+
     category,
     tireType,
     loadIndex,
@@ -106,9 +107,25 @@ export const ProductItem = ({ product }) => {
             </p>
           )}
 
-          <p className={s.price}>
-            Ціна: {price} {title === "tire" ? "$" : "грн"}
-          </p>
+          {userRole === "admin" ? (
+            currency === "UAH" ? (
+              <p className={s.price}>
+                Ціна: {priceUah?.toLocaleString("uk-UA")} грн
+              </p>
+            ) : (
+              <div className={s.price}>
+                <p>
+                  Ціна: {price} {currency || "USD"}
+                </p>
+                <p>У гривнях: {priceUah?.toLocaleString("uk-UA")} грн</p>
+              </div>
+            )
+          ) : (
+            <p className={s.price}>
+              Ціна: {priceUah?.toLocaleString("uk-UA")} грн
+            </p>
+          )}
+
           {typeof instock === "boolean" && (
             <p className={s.instock}>
               {instock ? "В наявності" : "Уточнюйте наявність"}{" "}
@@ -159,24 +176,7 @@ export const ProductItem = ({ product }) => {
 
       {isOpenModal && (
         <Modal title="Редагування" onClose={closeModal}>
-          <EditProductForm
-            product={{
-              _id,
-              title,
-              size,
-              modelTire: model,
-              producer,
-              price,
-              category,
-              image, // Додаємо image для коректного відображення
-              layering,
-              loadIndex,
-              tireType,
-              diskModel,
-              instock,
-            }}
-            onSubmit={updateProduct}
-          />
+          <EditProductForm product={product} onSubmit={updateProduct} />
         </Modal>
       )}
       {/*  </Link> */}
