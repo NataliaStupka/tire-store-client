@@ -32,9 +32,13 @@ const setAuthHeader = (token) => {
 };
 
 //при logout; очищаємо сторінку
+// const clearAuthHeader = () => {
+//   tireApi.defaults.headers.common.Authorization = "";
+//   console.log("clearAuthHeader called");
+// };
 const clearAuthHeader = () => {
-  tireApi.defaults.headers.common.Authorization = "";
-  console.log("clearAuthHeader called");
+  delete tireApi.defaults.headers.common.Authorization;
+  // console.log("clearAuthHeader called");
 };
 
 //REGISTER - Create a new user
@@ -50,7 +54,7 @@ export const register = createAsyncThunk(
     } catch (err) {
       return thunkAPI.rejectWithValue(err.message);
     }
-  }
+  },
 );
 
 //LOGIN
@@ -60,13 +64,13 @@ export const login = createAsyncThunk(
     try {
       const response = await tireApi.post("/auth/login", credential); // //token, user: email. password = response.data
       setAuthHeader(response.data.data.accessToken); //запам'ятовуємо token (для виходу і т.д)
-      console.log("Login-operations_response", response.data);
+      // console.log("Login-operations_response", response.data);
 
       return response.data; // { user: { name, email, role }, token }
     } catch (err) {
       return thunkAPI.rejectWithValue(err.message);
     }
-  }
+  },
 );
 
 //LOGOUT
@@ -79,14 +83,6 @@ export const logout = createAsyncThunk("auth/logout", async (_, thunkAPI) => {
   } catch (err) {
     return thunkAPI.rejectWithValue(err.message);
   }
-
-  //   // 2
-  //   try {
-  //     await tireApi.post("/auth/logout");
-  //     clearAuthHeader(); //очищаємо header при виході
-  //   } catch (error) {
-  //     return thunkAPI.rejectWithValue(error.message);
-  //   }
 });
 
 //REFRESH
@@ -111,7 +107,7 @@ export const refreshUser = createAsyncThunk(
         {},
         {
           withCredentials: true, // відправляємо кукі
-        }
+        },
       );
 
       // console.log("✅ Refresh response:", data);
@@ -122,42 +118,65 @@ export const refreshUser = createAsyncThunk(
       // return thunkAPI.rejectWithValue(err.message);
       return thunkAPI.rejectWithValue(err.response?.data || err.message);
     }
-  }
+  },
 );
-
-// // === REFRESH === оновлення сторінки
-// export const refreshUser = createAsyncThunk(
-//   "auth/refresh",
-//   async (_, thunkAPI) => {
-//     //thunkAPI.getState() - поверне весь store(auth(isLoggedIn, token), user, ...)
-//     const savedToken = thunkAPI.getState().auth.token; //отримуємо рядок token
-//     console.log("Attempting refresh with saved token:", savedToken);
-//     if (!savedToken) {
-//       return thunkAPI.rejectWithValue("Token is not exist!");
-//     }
-
-//     try {
-//       setAuthHeader(savedToken); // token
-//       const { data } = await tireApi.get("/users/refresh"); //запит за токеном
-//       console.log("Refresh response:", data);
-//       return data;
-//     } catch (error) {
-//       return thunkAPI.rejectWithValue(error.message);
-//     }
-//   }
-// );
 
 //перехоплювач для всіх інших 401 помилок (якщо refresh не спрацював), токен недійсний
 //явний вихід із сесії при просроченому токені
+
+// Захист від одночасного запуску декількох виходів
+let isLoggingOut = false;
+
+// Перехоплювач помилок авторизації
 tireApi.interceptors.response.use(
-  (response) => response, // ✅ успіх, повертає відповідь без змін
-  (error) => {
-    if (error.response && error.response.status === 401) {
-      console.warn("⛔ Сесія прострочена. Виконується автоматичний вихід...");
-      import("../store").then(({ default: store }) => {
-        store.dispatch(logout()); //очистити токен з state, стерає авторизаційні заголовки (clearAuthHeader()), auth-стан до initialState
-      });
+(response) => response, // ✅ успіх, повертає відповідь без змін
+
+  async (error) => {
+    const status = error.response?.status;
+    console.log('status', status)
+    const requestUrl = error.config?.url || "";
+    console.log('requestUrl', requestUrl)
+
+    // Перевірка токена, Перевіряємо, чи запит мав Authorization
+    const headers = error.config?.headers;
+
+    const authorization =
+      headers?.get?.("Authorization") ||
+      headers?.Authorization ||
+      headers?.authorization;
+
+    // Запити, для яких автоматичний вихід не потрібен
+    const excludedUrls = [
+      "/auth/login",
+      "/auth/register",
+      "/auth/refresh",
+      "/auth/logout",
+    ];
+
+    const isExcludedRequest = excludedUrls.some((url) =>
+      requestUrl.includes(url),
+    );
+
+    if (
+      status === 401 &&
+      authorization &&
+      !isExcludedRequest &&
+      !isLoggingOut
+    ) {
+      isLoggingOut = true;
+
+      console.warn("⛔ Недійсний токен. Виконується автоматичний вихід...");
+
+      try {
+        const { store } = await import("../store");
+        await store.dispatch(logout());
+      } finally {
+        isLoggingOut = false;
+      }
     }
+
     return Promise.reject(error);
-  }
+  },
 );
+
+

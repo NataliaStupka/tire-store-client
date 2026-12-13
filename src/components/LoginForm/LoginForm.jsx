@@ -23,7 +23,6 @@ const LoginForm = ({ closeModal }) => {
   }, [isLoggedIn, closeModal]);
 
   const handleSubmit = (values, { resetForm }) => {
-    console.log("LoginForm=", values);
     dispatch(login(values));
     resetForm();
   };

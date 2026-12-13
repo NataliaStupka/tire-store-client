@@ -2,7 +2,7 @@ import { Toaster } from "react-hot-toast";
 
 import { Route, Routes } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import Header from "./Header/Header";
 import { Footer } from "./Footer/Footer";
@@ -21,16 +21,17 @@ import { refreshUser } from "../redux/auth/operations";
 function App() {
   const dispatch = useDispatch();
   // const isLoggedIn = useSelector(selectIsLoggedIn);
+const [isAuthReady, setIsAuthReady] = useState(false);
 
   useEffect(() => {
-    dispatch(refreshUser());
-    // .then(() => {
-    //   // console.log("Refresh completed, isLoggedIn:", isLoggedIn);
-    // })
-    // .catch((err) => {
-    //   console.error("Refresh failed:", err.message);
-    // });
+    dispatch(refreshUser()).finally(() => {
+      setIsAuthReady(true)
+    });
   }, [dispatch]);
+
+if (!isAuthReady) {
+  return null
+}
 
   return (
     <>
