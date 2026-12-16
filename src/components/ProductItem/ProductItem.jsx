@@ -86,16 +86,16 @@ export const ProductItem = ({ product }) => {
         <div className={s.info}>
           {title === "tire" ? (
             <h3>
-              Шина {size} <span className={s.model}>{model}</span>{" "}
+            {size} <span className={s.model}>{model}</span>{" "}
               <span className={s.producer}>{producer}</span>
             </h3>
           ) : (
             <h3>
-              Диск R{size} <span className={s.producer}>{producer}</span>
+            {size} <span className={s.producer}>{producer}</span>
             </h3>
           )}
 
-          <p>Категорія: {categoryTranslation[category] ?? category}</p>
+          <p>{categoryTranslation[category] ?? category}</p>
 
           {tireType && <p>Тип шини: {tireType} </p>}
           {layering && <p>Слойність шини: {layering} </p>}

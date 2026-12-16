@@ -82,7 +82,7 @@ export const ProductForm = ({
               />
             </div>
 
-            <div className={s.group}>
+            {/* <div className={s.group}>
               {renderLabel("title", "Найменування")}
               <Field className={s.input} as="select" name="title">
                 <option disabled value="">
@@ -92,7 +92,7 @@ export const ProductForm = ({
                 <option value="rims">Диск</option>
               </Field>
               <ErrorMessage name="title" component="span" className={s.error} />
-            </div>
+            </div> */}
 
             <div className={s.group}>
               {renderLabel("price", "Ціна")}
@@ -136,7 +136,7 @@ export const ProductForm = ({
               />
             </div>
 
-            <div className={s.group}>
+            {/* <div className={s.group}>
               <label className={s.label}>Модель шини</label>
               <Field className={s.input} type="text" name="modelTire" />
               <ErrorMessage
@@ -144,9 +144,9 @@ export const ProductForm = ({
                 component="span"
                 className={s.error}
               />
-            </div>
+            </div> */}
 
-            <div className={s.group}>
+            {/* <div className={s.group}>
               <label className={s.label}>Слойність шини</label>
               <span></span>
               <Field className={s.input} type="text" name="layering" />
@@ -155,9 +155,9 @@ export const ProductForm = ({
                 component="span"
                 className={s.error}
               />
-            </div>
+            </div> */}
 
-            <div className={s.group}>
+            {/* <div className={s.group}>
               <label className={s.label}>Індекс</label>
               <Field className={s.input} type="text" name="loadIndex" />
               <ErrorMessage
@@ -165,7 +165,7 @@ export const ProductForm = ({
                 component="span"
                 className={s.error}
               />
-            </div>
+            </div> */}
 
             {values.title === "tire" && (
               <div className={s.group}>
