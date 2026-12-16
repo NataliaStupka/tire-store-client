@@ -140,6 +140,8 @@ export const ProductItem = ({ product }) => {
           className={s.heart}
           onClick={isFavorite ? removeFromFavorites : addToFavorites}
           type="button"
+          aria-label={isFavorite ? "Видалити з обраного" : "Додати в обране"}
+          title={isFavorite ? "Видалити з обраного" : "Додати в обране"}
         >
           <svg className={isFavorite ? clsx(s.svg, s.svgFavorite) : s.svg}>
             <use href={`${sprite}#${"icon-heart"}`} />
@@ -148,7 +150,17 @@ export const ProductItem = ({ product }) => {
 
         {/* ⭐️ */}
         {userRole === "admin" && (
-          <button className={s.star} onClick={toggleProductOfDay} type="button">
+          <button
+            className={s.star}
+            onClick={toggleProductOfDay}
+            type="button"
+            aria-label={
+              isProductOfDay ? "Прибрати з товарів дня" : "Зробити товаром дня"
+            }
+            title={
+              isProductOfDay ? "Прибрати з товарів дня" : "Зробити товаром дня"
+            }
+          >
             <svg
               className={
                 isProductOfDay ? clsx(s.svg, s.svgProductOfDay) : s.svg
@@ -162,14 +174,28 @@ export const ProductItem = ({ product }) => {
 
       {userRole === "admin" && (
         <div className={s.adminBtns}>
-          <button className={`${s.button} ${s.editBtn}`} onClick={openModal}>
-            Редагувати
+          <button
+            className={`${s.button} ${s.editBtn}`}
+            onClick={openModal}
+            type="button"
+            aria-label="Редагувати товар"
+            title="Редагувати"
+          >
+            <svg className={s.svgAdmin}>
+              <use href={`${sprite}#${"icon-edit"}`} />
+            </svg>
           </button>
+
           <button
             className={`${s.button} ${s.deleteBtn}`}
             onClick={removeProduct}
+            type="button"
+            aria-label="Видалити товар"
+            title="Видалити"
           >
-            Видалити
+            <svg className={s.svgAdmin}>
+              <use href={`${sprite}#icon-delete`} />
+            </svg>
           </button>
         </div>
       )}

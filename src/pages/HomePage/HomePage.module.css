@@ -3,7 +3,7 @@
   /* max-width: 1200px; */
   background-image:
     linear-gradient(rgba(47, 48, 58, 0.2), rgba(47, 48, 58, 0.2)),
-    url("../../../public/img/photo_3.jpeg");
+    url("../../../public/img/hero-background.jpeg");
 
   background-color: var(
     --color-hero-background
