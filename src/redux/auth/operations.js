@@ -15,11 +15,6 @@ export const tireApi = axios.create({
   withCredentials: true, // Дозволяє відправляти та отримувати кукі, забезпечить передачу кукі з фронтенду на бекенд.
 });
 
-// console.log("🔧 👀 Environment check:", {
-//   MODE: import.meta.env.MODE, //"development" або "production"
-//   BASE_URL: BASE_URL,
-// });
-
 //(збереження токену) приймає token
 //в місця де логінемось/реєструємся
 const setAuthHeader = (token) => {
@@ -31,15 +26,19 @@ const setAuthHeader = (token) => {
   }
 };
 
-//при logout; очищаємо сторінку
-// const clearAuthHeader = () => {
-//   tireApi.defaults.headers.common.Authorization = "";
-//   console.log("clearAuthHeader called");
-// };
 const clearAuthHeader = () => {
   delete tireApi.defaults.headers.common.Authorization;
-  // console.log("clearAuthHeader called");
 };
+
+// 1. ПЕРЕХОПЛЮВАЧ ЗАПИТІВ: перед кожним запитом бере токен зі store
+tireApi.interceptors.request.use(async (config) => {
+  const { store } = await import("../store");
+  const token = store.getState().auth.token;
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
 
 //REGISTER - Create a new user
 //credential - дані входу //name, email, password
@@ -48,7 +47,6 @@ export const register = createAsyncThunk(
   async (credential, thunkAPI) => {
     try {
       const response = await tireApi.post("/auth/register", credential);
-
       setAuthHeader(response.data.token); //запам'ятовуємо token
       return response.data; // { user: { name, email, role }, token }
     } catch (err) {
@@ -64,8 +62,6 @@ export const login = createAsyncThunk(
     try {
       const response = await tireApi.post("/auth/login", credential); // //token, user: email. password = response.data
       setAuthHeader(response.data.data.accessToken); //запам'ятовуємо token (для виходу і т.д)
-      // console.log("Login-operations_response", response.data);
-
       return response.data; // { user: { name, email, role }, token }
     } catch (err) {
       return thunkAPI.rejectWithValue(err.message);
@@ -79,9 +75,11 @@ export const logout = createAsyncThunk("auth/logout", async (_, thunkAPI) => {
     const state = thunkAPI.getState();
     const userId = state.auth.user?._id; // Використовуй userId замість sessionId
     await tireApi.post("/auth/logout", { userId });
-    clearAuthHeader(); //очищаємо header при виході
   } catch (err) {
     return thunkAPI.rejectWithValue(err.message);
+  } finally {
+    // Очищаємо заголовок у будь-якому випадку, навіть якщо сервер повернув 401
+    clearAuthHeader(); //очищаємо header при виході
   }
 });
 
@@ -91,7 +89,6 @@ export const refreshUser = createAsyncThunk(
   async (_, thunkAPI) => {
     //thunkAPI.getState() - поверне весь store(auth(isLoggedIn, token), user, ...)
     const savedToken = thunkAPI.getState().auth.token; //отримуємо рядок token
-    // console.log("Attempting refresh with saved token:", savedToken);
 
     if (!savedToken) {
       // console.warn("⚠️ No token found in store");
@@ -110,12 +107,11 @@ export const refreshUser = createAsyncThunk(
         },
       );
 
-      // console.log("✅ Refresh response:", data);
       setAuthHeader(data.data.accessToken); // Оновлюємо заголовок із новим токеном (зберігаємо новий accessToken у axios)
       return data.data; // Повертаємо { accessToken, user }
     } catch (err) {
+      clearAuthHeader(); // якщо refresh впав з 401, очищує старий заголовок
       console.error("❌ Refresh error:", err.response?.data || err.message);
-      // return thunkAPI.rejectWithValue(err.message);
       return thunkAPI.rejectWithValue(err.response?.data || err.message);
     }
   },
@@ -124,28 +120,28 @@ export const refreshUser = createAsyncThunk(
 //перехоплювач для всіх інших 401 помилок (якщо refresh не спрацював), токен недійсний
 //явний вихід із сесії при просроченому токені
 
-// Захист від одночасного запуску декількох виходів
-let isLoggingOut = false;
+// // Захист від одночасного запуску декількох виходів
+// let isLoggingOut = false;
+
+let isRefreshing = false;
 
 // Перехоплювач помилок авторизації
 tireApi.interceptors.response.use(
-(response) => response, // ✅ успіх, повертає відповідь без змін
+  (response) => response, // ✅ успіх, повертає відповідь без змін
 
   async (error) => {
+    const originalRequest = error.config;
     const status = error.response?.status;
-    console.log('status', status)
-    const requestUrl = error.config?.url || "";
-    console.log('requestUrl', requestUrl)
+    const requestUrl = originalRequest?.url || "";
 
-    // Перевірка токена, Перевіряємо, чи запит мав Authorization
-    const headers = error.config?.headers;
-
+    // Перевіряємо, чи був у запиті заголовок Authorization
+    const headers = originalRequest?.headers;
     const authorization =
       headers?.get?.("Authorization") ||
       headers?.Authorization ||
       headers?.authorization;
 
-    // Запити, для яких автоматичний вихід не потрібен
+    // Запити авторизації, які не потрібно перехоплювати
     const excludedUrls = [
       "/auth/login",
       "/auth/register",
@@ -157,26 +153,36 @@ tireApi.interceptors.response.use(
       requestUrl.includes(url),
     );
 
+    // Якщо прийшла 401, запит був із токеном, це не рефреш і ми ще не пробували його повторити:
     if (
       status === 401 &&
       authorization &&
       !isExcludedRequest &&
-      !isLoggingOut
+      !originalRequest._retry &&
+      !isRefreshing
     ) {
-      isLoggingOut = true;
-
-      console.warn("⛔ Недійсний токен. Виконується автоматичний вихід...");
+      originalRequest._retry = true; // Позначаємо, щоб не піти в нескінченний цикл
+      isRefreshing = true;
 
       try {
         const { store } = await import("../store");
-        await store.dispatch(logout());
+        // 1. Намагаємося тихо оновити токен через cookie
+        const resultAction = await store.dispatch(refreshUser());
+        if (refreshUser.fulfilled.match(resultAction)) {
+          // 2. Успіх! Беремо новий токен і повторюємо оригінальний запит адміна
+          const newToken = resultAction.payload.accessToken;
+          originalRequest.headers.Authorization = `Bearer ${newToken}`;
+          return tireApi(originalRequest);
+        } else {
+          // 3. Якщо оновити не вдалося (сесія остаточно померла) — виходимо з акаунту
+          console.warn("⛔ Сесія закінчилася. Виконується вихід...");
+          await store.dispatch(logout());
+        }
       } finally {
-        isLoggingOut = false;
+        isRefreshing = false;
       }
     }
 
     return Promise.reject(error);
   },
 );
-
-

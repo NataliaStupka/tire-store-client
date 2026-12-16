@@ -36,7 +36,6 @@ const slice = createSlice({
         setAuthenticatedState(state);
       })
       .addCase(login.fulfilled, (state, { payload }) => {
-        // console.log("LOGIN-payload", payload);
         state.user = payload.data.user; // { name, email, role }
         state.isLoading = false;
         //    state.user = {
@@ -46,21 +45,20 @@ const slice = createSlice({
         state.token = payload.data.accessToken;
         setAuthenticatedState(state);
       })
-      //logout - повертаємо початковий стан
-      .addCase(logout.fulfilled, () => {
-        return initialState;
-      })
+  
       //refresh
       .addCase(refreshUser.fulfilled, (state, { payload }) => {
-        // state.user = { ...state.user, ...payload.user }; //???? payload
         if (payload.user) {
           state.user = payload.user;
         }
         state.token = payload.accessToken;
-        // console.log("REFRESH-user.fulfilled:", payload); // accessToken
         setAuthenticatedState(state);
       })
 
+      // refresh не вдався (сесія прострочена) — викидаємо з акаунту
+      .addCase(refreshUser.rejected, () => {
+        return initialState;
+      })
       //-- addMatcher --//
       .addMatcher(
         isAnyOf(register.pending, login.pending, refreshUser.pending),
@@ -71,13 +69,17 @@ const slice = createSlice({
         },
       )
       .addMatcher(
-        isAnyOf(register.rejected, login.rejected, refreshUser.rejected),
+        isAnyOf(register.rejected, login.rejected),
         (state, { payload }) => {
           state.isLoading = false;
           state.isRefreshing = false;
           state.isError = payload;
         },
-      );
+      )
+      // logout — скидаємо стан навіть якщо сервер повернув 401
+      .addMatcher(isAnyOf(logout.fulfilled, logout.rejected), () => {
+        return initialState;
+      });
   },
 });
 
