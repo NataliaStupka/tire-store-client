@@ -4,12 +4,15 @@ import toast from "react-hot-toast";
 
 import { useModal } from "./useModal";
 
-import { selectFavoriteProducts } from "../redux/catalog/selectors";
+import {
+  selectCurrentPage,
+  selectFavoriteProducts,
+} from "../redux/catalog/selectors";
 import {
   deleteProduct,
   editProduct,
   fetchProducts,
-  setProductOfDay
+  setProductOfDay,
 } from "../redux/catalog/operations";
 import {
   addFavoriteProduct,
@@ -23,10 +26,11 @@ export const useProductActions = (product) => {
   const { _id, title, size, modelTire: model = "" } = product;
   const { isOpenModal, openModal, closeModal } = useModal();
 
+  const currentPage = useSelector(selectCurrentPage);
+
   // -- 💙 FAVORITES --
   const favoriteProducts = useSelector(selectFavoriteProducts);
   const isFavorite = favoriteProducts.some((item) => item._id === _id);
- 
 
   const addToFavorites = () => {
     dispatch(addFavoriteProduct(product));
@@ -41,13 +45,16 @@ export const useProductActions = (product) => {
 
   const toggleProductOfDay = async () => {
     try {
-    await dispatch(setProductOfDay({id: _id, isProductOfDay: !isProductOfDay})).unwrap();
+      await dispatch(
+        setProductOfDay({ id: _id, isProductOfDay: !isProductOfDay }),
+      ).unwrap();
 
-    // toast.success(isProductOfDay ? "Товар прибрано з товарів дня" : "Товар додано до товарів дня")
+      // toast.success(isProductOfDay ? "Товар прибрано з товарів дня" : "Товар додано до товарів дня")
     } catch (err) {
-      toast.error(`Не вдалося змінити статус товару дня: ${err}`)}
-  }
- 
+      toast.error(`Не вдалося змінити статус товару дня: ${err}`);
+    }
+  };
+
   //=======
 
   //--- CATEGORY REFRESH --
@@ -59,7 +66,13 @@ export const useProductActions = (product) => {
     const category = getCategoryFromPath();
     if (!category) return;
 
-    dispatch(fetchProducts({ category, page: 1, target: "CATEGORY" })); // Оновлюємо список
+    dispatch(
+      fetchProducts({
+        category,
+        page: currentPage || 1,
+        target: "CATEGORY",
+      }),
+    ); // Оновлюємо список
   };
 
   // -- EDIT --
