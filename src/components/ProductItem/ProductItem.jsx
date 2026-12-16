@@ -163,13 +163,13 @@ export const ProductItem = ({ product }) => {
       {userRole === "admin" && (
         <div className={s.adminBtns}>
           <button className={`${s.button} ${s.editBtn}`} onClick={openModal}>
-            Edit
+            Редагувати
           </button>
           <button
             className={`${s.button} ${s.deleteBtn}`}
             onClick={removeProduct}
           >
-            Delete
+            Видалити
           </button>
         </div>
       )}
