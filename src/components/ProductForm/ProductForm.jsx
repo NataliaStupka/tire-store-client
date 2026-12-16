@@ -121,7 +121,7 @@ export const ProductForm = ({
             </div>
 
             <div className={s.group}>
-              {renderLabel("size", "Розмір")}
+              {renderLabel("size", "Розмір і найменування")}
               <Field className={s.input} type="text" name="size" />
               <ErrorMessage name="size" component="span" className={s.error} />
             </div>

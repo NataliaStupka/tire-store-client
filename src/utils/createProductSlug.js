@@ -8,10 +8,11 @@ const translitMap = {
   ю: "yu", я: "ya", "'": "", "’": "",
 }
 
+
 // Slug - читаєма частина URL-адреси
 export const createProductSlug = (product) => {
-    if (!product) return ''; // поверне порожню сторінку
 
+    if (!product) return ''; // поверне порожню сторінку
     if(typeof product === 'string') return product; // якщо передали просто строку id, а не {}
 
     const {_id, category, title, producer, modelTire, diskModel, size } = product;
@@ -19,9 +20,19 @@ export const createProductSlug = (product) => {
     const typeWord = isRim ? "dysk" : "shyna";
     const formattedSize = isRim && size ? `r${size}` : size || "";
 
-const baseString = isRim 
-? `${typeWord} ${producer || ""} ${formattedSize} ${diskModel || ""}`
- : `${typeWord} ${producer || ""} ${modelTire || ""} ${formattedSize}`;    
+    // ???? тому що прибрали поля у формі
+  const sizeLower = (size || "").toLowerCase();
+  const hasPrefix = sizeLower.startsWith("шина") || sizeLower.startsWith("диск");
+  const hasModel = modelTire && sizeLower.includes(modelTire.toLowerCase());
+  const hasProducer = producer && sizeLower.includes(producer.toLowerCase());
+  
+// const baseString = isRim 
+// ? `${typeWord} ${producer || ""} ${formattedSize} ${diskModel || ""}`
+//  : `${typeWord} ${producer || ""} ${modelTire || ""} ${formattedSize}`;    
+  const baseString = isRim
+    ? `${hasPrefix ? "" : typeWord} ${hasProducer ? "" : producer || ""} ${hasPrefix ? size : formattedSize} ${diskModel || ""}`
+    : `${hasPrefix ? "" : typeWord} ${hasProducer ? "" : producer || ""} ${hasModel ? "" : modelTire || ""} ${size || ""}`;
+
 
 const rawText = baseString
     .toLowerCase() 

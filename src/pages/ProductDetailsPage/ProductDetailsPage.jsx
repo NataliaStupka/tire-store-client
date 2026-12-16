@@ -60,12 +60,27 @@ export const ProductDetailsPage = () => {
   //відображає поле "Виробник" лише якщо воно є
   // const isProducer = !!product.producer;
 
-  // Формуємо красиву SEO-назву та опис під шину або диск
-  const seoProductName = isTire
-    ? `Шина ${size || ""} ${modelTire || ""} ${producer || ""}`
-        .replace(/\s+/g, " ") // прибирає зайві пробіли, залишає лише один пробіл
-        .trim() //обрізає випадкові пробіли на початку та в кінці
-    : `Диск R${size || ""} ${diskModel || ""} ${producer || ""}`
+
+   // ?????? тому що прибрали поля в формі
+  const sizeLower = (size || "").toLowerCase();
+  const hasPrefix =
+    sizeLower.startsWith("шина") || sizeLower.startsWith("диск");
+  const hasModel = modelTire && sizeLower.includes(modelTire.toLowerCase());
+  const hasProducer = producer && sizeLower.includes(producer.toLowerCase());
+
+    // Формуємо красиву SEO-назву та опис під шину або диск
+  // const seoProductName = isTire
+  //   ? `Шина ${size || ""} ${modelTire || ""} ${producer || ""}`
+  //       .replace(/\s+/g, " ") // прибирає зайві пробіли, залишає лише один пробіл
+  //       .trim() //обрізає випадкові пробіли на початку та в кінці
+  //   : `Диск R${size || ""} ${diskModel || ""} ${producer || ""}`
+  //       .replace(/\s+/g, " ")
+  //       .trim();
+    const seoProductName = isTire
+    ? `${hasPrefix ? "" : "Шина"} ${size || ""} ${hasModel ? "" : modelTire || ""} ${hasProducer ? "" : producer || ""}`
+        .replace(/\s+/g, " ")
+        .trim()
+    : `${hasPrefix ? "" : "Диск"} ${size || ""} ${hasProducer ? "" : producer || ""}`
         .replace(/\s+/g, " ")
         .trim();
 
@@ -98,6 +113,7 @@ export const ProductDetailsPage = () => {
     },
   };
 
+ 
   return (
     <section className={s.details}>
       {/* Підключаємо SEO-теги та JSON-LD */}
@@ -133,12 +149,20 @@ export const ProductDetailsPage = () => {
             {/* name */}
             {isTire ? (
               <h1 className={s.name}>
-                Шина {size} <span className={s.model}>{modelTire}</span>{" "}
-                <span className={s.producer}>{producer}</span>
+                {size}{" "}
+                {!hasModel && modelTire && (
+                  <span className={s.model}>{modelTire}</span>
+                )}{" "}
+                {!hasProducer && producer && (
+                  <span className={s.producer}>{producer}</span>
+                )}
               </h1>
             ) : (
               <h1 className={s.name}>
-                Диск R{size} <span className={s.producer}>{producer}</span>
+                {size}{" "}
+                {!hasProducer && producer && (
+                  <span className={s.producer}>{producer}</span>
+                )}
               </h1>
             )}
 
@@ -179,7 +203,7 @@ export const ProductDetailsPage = () => {
               <dl className={s.list}>
                 {size && (
                   <div className={s.specRow}>
-                    <dt>Розмір</dt>
+                    <dt>Розмір і найменування</dt>
                     <dd>
                       {product.size} {isRim && "(діаметр в дюймах)"}
                     </dd>
@@ -203,7 +227,7 @@ export const ProductDetailsPage = () => {
                 {isTire && tireType && (
                   <div className={s.specRow}>
                     <dt>Тип:</dt>
-                    <dd>{tireType}</dd>
+                    <dd>{tireType.toUpperCase()}</dd>
                   </div>
                 )}
 

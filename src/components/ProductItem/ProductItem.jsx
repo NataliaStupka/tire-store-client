@@ -59,6 +59,12 @@ export const ProductItem = ({ product }) => {
     image,
   } = product;
 
+  // ??? тому що прибрали поля в формі
+  const sizeLower = (size || "").toLowerCase();
+  const hasModel = model && sizeLower.includes(model.toLowerCase());
+  const hasProducer = producer && sizeLower.includes(producer.toLowerCase());
+
+
   return (
     <div className={s.productItem}>
       {/* location -  pathname, search, hash , та ін. */}
@@ -86,18 +92,18 @@ export const ProductItem = ({ product }) => {
         <div className={s.info}>
           {title === "tire" ? (
             <h3>
-            {size} <span className={s.model}>{model}</span>{" "}
-              <span className={s.producer}>{producer}</span>
+           {size} {!hasModel && model && <span className={s.model}>{model}</span>}{" "}
+      {!hasProducer && producer && <span className={s.producer}>{producer}</span>}
             </h3>
           ) : (
             <h3>
-            {size} <span className={s.producer}>{producer}</span>
-            </h3>
+      {size} {!hasProducer && producer && <span className={s.producer}>{producer}</span>}
+    </h3>
           )}
 
           <p>{categoryTranslation[category] ?? category}</p>
 
-          {tireType && <p>Тип шини: {tireType} </p>}
+          {tireType && <p>Тип шини: {tireType.toUpperCase()} </p>}
           {layering && <p>Слойність шини: {layering} </p>}
           {loadIndex && <p>Індекс: {loadIndex} </p>}
           {product.category === "rims" && (
