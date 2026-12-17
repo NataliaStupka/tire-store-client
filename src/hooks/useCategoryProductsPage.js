@@ -3,7 +3,7 @@
 
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 
 import {
   selectCurrentPage,
@@ -18,6 +18,9 @@ import { fetchProducts, fetchRimsDiameters } from "../redux/catalog/operations";
 export const useCategoryProductsPage = () => {
   const dispatch = useDispatch();
   const { item: category } = useParams(); //яка категорія
+
+  const [searchParams, setSearchParams] = useSearchParams()
+  const pageFromUrl = Number(searchParams.get('page')) || 1; // поточна сторінка з URL, якщо її немає —  1
 
   // ---------- STATE ------------ //
 
@@ -44,7 +47,8 @@ export const useCategoryProductsPage = () => {
     dispatch(
       fetchProducts({
         category,
-        page: 1,
+        size: selectedDiameter ?? undefined,
+        page: pageFromUrl,
         target: "CATEGORY", // куди покласти результат
       }),
     );
@@ -52,43 +56,24 @@ export const useCategoryProductsPage = () => {
     if (category === "rims") {
       dispatch(fetchRimsDiameters());
     }
-  }, [dispatch, category]);
+  }, [dispatch, category, pageFromUrl, selectedDiameter]);
 
   // ---------- ACTIONS ------------ //
 
   // клік по діаметру
   const handleDiameterClick = (diameter) => {
     setSelectedDiameter(diameter);
-    dispatch(
-      fetchProducts({
-        category,
-        size: diameter,
-        page: 1,
-        target: "CATEGORY",
-      }),
-    );
+   setSearchParams({ page: "1" });
   };
 
   const resetDiameters = () => {
     setSelectedDiameter(null);
-    dispatch(
-      fetchProducts({
-        category,
-        page: 1,
-        target: "CATEGORY",
-      }),
-    );
+    setSearchParams({ page: "1" });
   };
 
   const handlePageChange = (pageNum) => {
-    dispatch(
-      fetchProducts({
-        category,
-        size: selectedDiameter ?? undefined,
-        page: pageNum,
-        target: "CATEGORY",
-      }),
-    );
+     setSearchParams({ page: String(pageNum) });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   // ========== RETURN ========== //

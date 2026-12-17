@@ -72,7 +72,8 @@ export const ProductItem = ({ product }) => {
       <Link
         // to={routes.product(_id)}
         to={routes.product(product)} //передаємо {} для формування повного URL
-        state={{ from: location.pathname }}
+        // state={{ from: location.pathname }}
+        state={{ from: `${location.pathname}${location.search}` }}
         className={s.link}
       >
         <img
