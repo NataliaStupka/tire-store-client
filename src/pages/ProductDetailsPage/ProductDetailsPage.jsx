@@ -3,6 +3,7 @@ import clsx from "clsx";
 import s from "./ProductDetailsPage.module.css";
 
 import LoaderComponent from "../../components/Loader/Loader";
+import { CONTACTS } from "../../constant/contacts";
 
 import { useProductDetailsPage } from "../../hooks/useProductDetailsPage";
 
@@ -60,15 +61,14 @@ export const ProductDetailsPage = () => {
   //відображає поле "Виробник" лише якщо воно є
   // const isProducer = !!product.producer;
 
-
-   // ?????? тому що прибрали поля в формі
+  // ?????? тому що прибрали поля в формі
   const sizeLower = (size || "").toLowerCase();
   const hasPrefix =
     sizeLower.startsWith("шина") || sizeLower.startsWith("диск");
   const hasModel = modelTire && sizeLower.includes(modelTire.toLowerCase());
   const hasProducer = producer && sizeLower.includes(producer.toLowerCase());
 
-    // Формуємо красиву SEO-назву та опис під шину або диск
+  // Формуємо красиву SEO-назву та опис під шину або диск
   // const seoProductName = isTire
   //   ? `Шина ${size || ""} ${modelTire || ""} ${producer || ""}`
   //       .replace(/\s+/g, " ") // прибирає зайві пробіли, залишає лише один пробіл
@@ -76,7 +76,7 @@ export const ProductDetailsPage = () => {
   //   : `Диск R${size || ""} ${diskModel || ""} ${producer || ""}`
   //       .replace(/\s+/g, " ")
   //       .trim();
-    const seoProductName = isTire
+  const seoProductName = isTire
     ? `${hasPrefix ? "" : "Шина"} ${size || ""} ${hasModel ? "" : modelTire || ""} ${hasProducer ? "" : producer || ""}`
         .replace(/\s+/g, " ")
         .trim()
@@ -113,7 +113,6 @@ export const ProductDetailsPage = () => {
     },
   };
 
- 
   return (
     <section className={s.details}>
       {/* Підключаємо SEO-теги та JSON-LD */}
@@ -133,16 +132,61 @@ export const ProductDetailsPage = () => {
         <p className={s.pageTitle}>Деталі про {isTire ? "шину" : "диск"}.</p>
 
         <article className={s.detailsContainer}>
-          <div className={s.imageWrapper}>
-            <img
-              src={image}
-              alt={
-                isTire
-                  ? `Шина ${producer ?? ""} ${size ?? ""} ${modelTire ?? ""}`
-                  : `Диск ${producer ?? ""} R${size ?? ""}`.trim()
-              }
-              className={s.image}
-            />
+          <div className={s.leftColumn}>
+            <div className={s.imageWrapper}>
+              <img
+                src={image}
+                alt={
+                  isTire
+                    ? `Шина ${producer ?? ""} ${size ?? ""} ${modelTire ?? ""}`
+                    : `Диск ${producer ?? ""} R${size ?? ""}`.trim()
+                }
+                className={s.image}
+              />
+            </div>
+
+            {/* Блок замовлення та консультації під фото */}
+            <div className={s.orderBlock}>
+              <p className={s.orderTitle}>
+                Консультація та замовлення:
+              </p>
+
+              <div className={s.contactRow}>
+                <a href={CONTACTS.phoneHrefK} className={s.contactLink}>
+                  {CONTACTS.phoneDisplayK}
+                </a>
+              </div>
+
+              <div className={s.contactRow}>
+                <a href={CONTACTS.phoneHrefV} className={s.contactLink}>
+                  {CONTACTS.phoneDisplayV}
+                </a>
+              </div>
+
+              <div className={s.messengerRow}>
+                <a
+                  href={CONTACTS.viberHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={s.messengerLink}
+                >
+                  Viber
+                </a>
+                <span className={s.dot}>·</span>
+                <a
+                  href={CONTACTS.telegramHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={s.messengerLink}
+                >
+                  Telegram
+                </a>
+              </div>
+
+                <p className={s.metaInfo}>
+                 {CONTACTS.deliveryInfo}
+              </p>
+            </div>
           </div>
 
           <div className={s.info}>

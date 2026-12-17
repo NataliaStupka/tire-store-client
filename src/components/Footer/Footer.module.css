@@ -75,6 +75,18 @@
   color: var(--color-secondary);
 }
 
+.footerContacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.separator {
+  color: rgba(255, 255, 255, 0.4);
+}
+
 /* ------------------ */
 
 /* Адміністрування */
@@ -150,6 +162,9 @@
   }
   .footerInfo {
     text-align: left;
+  }
+  .footerContacts {
+    justify-content: flex-start;
   }
   .footerAdmin {
     grid-column: 1 / -1;

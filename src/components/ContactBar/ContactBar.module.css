@@ -1,0 +1,68 @@
+.contactBar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+  text-align: left;
+}
+
+.label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.phonesRow,
+.messengersRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.phone {
+  font-weight: 600;
+  color: var(--main-text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.phone:hover,
+.phone:focus {
+  color: var(--color-primary);
+}
+
+.messenger {
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.messenger:hover,
+.messenger:focus {
+  text-decoration: underline;
+}
+
+.sep {
+  color: #cbd5e1;
+}
+
+@media screen and (min-width: 575px) {
+  .contactBar {
+    align-items: flex-start;
+    text-align: right;
+    font-size: 13px;
+  }
+
+  .phonesRow,
+  .messengersRow {
+    justify-content: flex-end;
+  }
+}
+
+ 

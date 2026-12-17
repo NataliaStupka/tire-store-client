@@ -1,7 +1,14 @@
 .section {
-  padding: 40px 0;
+  padding: 15px 0;
   background-color: #f8f9fa;
   min-height: 70vh;
+}
+.headerCategory {
+ display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 .title {
@@ -77,8 +84,17 @@
   border-color: #344054;
 }
 
+@media screen and (min-width: 520px) {
+   .headerCategory {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 16px;
+  }
+}
+
 /* tablet */
 @media screen and (min-width: 768px) {
+  
   .title {
     font-size: 25px;
   }

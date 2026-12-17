@@ -10,6 +10,7 @@ import LoaderComponent from "../../components/Loader/Loader";
 import { FilterDiametersRims } from "../../components/FilterDiametersRims/FilterDiametersRims";
 import Pagination from "../../components/Pagination/Pagination";
 import { Seo } from "../../components/Seo/Seo";
+import { ContactBar } from "../../components/ContactBar/ContactBar";
 
 const categoryDescriptions = {
   loader:
@@ -58,7 +59,6 @@ const CategoryProductsPage = () => {
   return (
     <main>
       <section className={s.section}>
-        
         <Seo
           title={`${categoryTitle} — купити в Україні, каталог`}
           description={categoryDesc}
@@ -66,9 +66,12 @@ const CategoryProductsPage = () => {
         />
 
         <div className="container">
-          <h1 className={s.title}>
-            {categoryTranslation[category] || "Категорія"}
-          </h1>
+          <div className={s.headerCategory}>
+            <h1 className={s.title}>
+              {categoryTranslation[category] || "Категорія"}
+            </h1>
+            <ContactBar />
+          </div>
 
           {/* кнопки діаметрів */}
           {category === "rims" && (

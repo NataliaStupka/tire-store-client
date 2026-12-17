@@ -4,6 +4,7 @@ import s from "./Footer.module.css";
 
 import Modal from "../Modal/Modal";
 import LoginForm from "../LoginForm/LoginForm";
+import { CONTACTS } from "../../constant/contacts";
 
 import { selectIsLoggedIn, selectUserRole } from "../../redux/auth/selectors";
 import { logout } from "../../redux/auth/operations";
@@ -39,14 +40,22 @@ export const Footer = () => {
           <div className={s.footerInfo}>
             {/* <p>Міні-блог / поради з вибору шин — корисний для SEO</p> */}
             {/* <p>📦 Доставка і оплата (коротко про умови)</p> */}
-            <p>🕒 Графік роботи: Пн–Пт 09:00–17:00</p>
-            {/* <p>📍 Карта / місце розташування (Google Maps iframe).</p> */}
-            <p>
-              📞 Контакти:{" "}
+            <p>🕒 Графік роботи: {CONTACTS.workHours}</p>
+            
+            <p className={s.footerContacts}>
+               <span>📞 Контакти:</span>
               {/* <a href="mailto:info@tyrestore.ua">info@tyrestore.ua</a> |{" "} */}
-              <a href='tel:+380676533553'>+38 067 653 35 53 - Євгеній </a>
-              <a href="viber://chat?number=+380676533553">Viber</a> |{" "}
-              <a href="https://t.me/Stupka_Evhenii" target="_blank" rel="noreferrer">
+              <a href={CONTACTS.phoneHrefK}>{CONTACTS.phoneDisplayK}</a>
+              <span className={s.separator}>·</span>
+              <a href={CONTACTS.phoneHrefV}>{CONTACTS.phoneDisplayV}</a>
+              <span className={s.separator}>|</span>
+              <a href={CONTACTS.viberHref}>Viber</a> |{" "}
+               <span className={s.separator}>·</span>
+              <a
+                href={CONTACTS.telegramHref}
+                target="_blank"
+                rel="noreferrer"
+              >
                 Telegram
               </a>
             </p>
