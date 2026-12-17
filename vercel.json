@@ -10,7 +10,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(TelegramBot|Viber|facebookexternalhit|WhatsApp|Twitterbot).*"
+          "value": ".*(TelegramBot|Viber|facebookexternalhit|WhatsApp|Twitterbot|Googlebot|bingbot|Applebot).*"
         }
       ],
       "destination": "/api/og?slug=:slug"

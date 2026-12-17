@@ -42,10 +42,23 @@ const HomePage = () => {
     dispatch(clearSearchResult());
   }, [dispatch]);
 
+  const homeSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Tire Store — Магазин шин та дисків",
+    alternateName: ["Tire Store", "TireStore"],
+    url: "https://tire-store-client.vercel.app/",
+  };
+
   return (
     <main>
       {/* <div className={s.homePage}> */}
-      <Seo canonicalPath="/" />
+      <Seo
+        title="Шини для спецтехніки, сільгосптехніки та легкових авто | Tire Store"
+        description="Оригінальні шини для сільськогосподарської, спеціальної техніки та легкових автомобілів. Офіційний дилер, прямі поставки від виробників, доставка по Україні."
+        canonicalPath="/"
+        schema={homeSchema}
+      />
 
       <section className={s.hero}>
         <div className="container">
@@ -85,8 +98,7 @@ const HomePage = () => {
 
       <section>
         <div className="container">
-          
-          <ProductsOfDay/>
+          <ProductsOfDay />
         </div>
       </section>
 
