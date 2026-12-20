@@ -3,8 +3,8 @@
 
 import { Helmet } from "react-helmet-async";
 
-const SITE_URL = "https://tire-store-client.vercel.app"; //замінити на куплений домен, наприклад "https://shynystore.com.ua"
-const SITE_NAME = "Tire Store";
+const SITE_URL ="https://tireswheels.com.ua"; //замінила на куплений домен з "https://tire-store-client.vercel.app"
+const SITE_NAME = "Tires & Wheels";
 const DEFAULT_IMAGE = `${SITE_URL}/img/og-default.jpg`;
 
 export const Seo = ({

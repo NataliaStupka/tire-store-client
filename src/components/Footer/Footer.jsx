@@ -30,7 +30,7 @@ export const Footer = () => {
           {/* Ліва частина */}
           <div className={s.footerBrand}>
             <h2 className={s.logo}>
-              Tires<span className={s.accent}>&</span>wheels
+              Tires<span className={s.accent}>&amp;</span>wheels
             </h2>
 
             <p className={s.footerDescription}>Шини для будь-якої техніки</p>
@@ -44,7 +44,7 @@ export const Footer = () => {
             
             <p className={s.footerContacts}>
                <span>📞 Контакти:</span>
-              {/* <a href="mailto:info@tyrestore.ua">info@tyrestore.ua</a> |{" "} */}
+              {/* <a href="mailto:info@tireswheels.com.ua">info@tireswheels.com.ua</a> |{" "} */}
               <a href={CONTACTS.phoneHrefK}>{CONTACTS.phoneDisplayK}</a>
               <span className={s.separator}>·</span>
               <a href={CONTACTS.phoneHrefV}>{CONTACTS.phoneDisplayV}</a>
@@ -91,7 +91,7 @@ export const Footer = () => {
         </div>
 
         <div className={s.footerBottom}>
-          <p>© {new Date().getFullYear()} Tires<span className={s.accentAmpersand}>&</span>Wheels. Усі права захищено.</p>
+          <p>© {new Date().getFullYear()} Tires<span className={s.accentAmpersand}>&amp;</span>Wheels. Усі права захищено.</p>
         </div>
       </div>
     </footer>

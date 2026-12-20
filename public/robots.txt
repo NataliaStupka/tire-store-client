@@ -4,4 +4,4 @@ Allow: /
 Disallow: /favorite
 Disallow: /login
 
-Sitemap: https://tire-store-client.vercel.app/sitemap.xml
+Sitemap: https://tireswheels.com.ua/sitemap.xml

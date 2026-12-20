@@ -58,9 +58,6 @@ export const ProductDetailsPage = () => {
 
   const productSlug = createProductSlug(product);
 
-  //відображає поле "Виробник" лише якщо воно є
-  // const isProducer = !!product.producer;
-
   // ?????? тому що прибрали поля в формі
   const sizeLower = (size || "").toLowerCase();
   const hasPrefix =
@@ -85,8 +82,8 @@ export const ProductDetailsPage = () => {
         .trim();
 
   const seoTitle = `Купити ${seoProductName} — ціна, характеристики`;
-  // const seoDescription = `Замовити ${seoProductName} (${title}) в інтернет-магазині Tire Store. Ціна: ${price} грн. Доставка по Україні.`;
-  const seoDescription = `Замовити ${seoProductName} (${title}) в інтернет-магазині Tire Store. Офіційний дилер, допомога з підбором, доставка по Україні.`;
+  // const seoDescription = `Замовити ${seoProductName} (${title}) в інтернет-магазині Tires & Wheels. Ціна: ${price} грн. Доставка по Україні.`;
+  const seoDescription = `Замовити ${seoProductName} (${title}) в інтернет-магазині Tires & Wheels. Офіційний дилер, допомога з підбором, доставка по Україні.`;
 
   // Schema.org для Google (ціна, валюта, бренд, наявність), паспорт товару
   const seoProductSchema = {
@@ -104,7 +101,7 @@ export const ProductDetailsPage = () => {
     }),
     offers: {
       "@type": "Offer",
-      url: `https://tire-store-client.vercel.app/product/${productSlug}`,
+      url: `https://tireswheels.com.ua/product/${productSlug}`,
       priceCurrency: "UAH",
       price: priceUah,
       availability: instock

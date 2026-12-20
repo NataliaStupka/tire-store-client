@@ -11,7 +11,7 @@ const FavoritePage = () => {
 
   // ПЕРЕВІРИТИ чи дає заголовок SEO, як ні - повернути useEffect
   // useEffect(() => {
-  //   document.title = "Tires Store | Selected";
+  //   document.title = "Tires & Wheels | Selected";
   // }, []);
 
   const favoriteProducts = useSelector(selectFavoriteProducts);

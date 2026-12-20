@@ -36,9 +36,9 @@ export default async function handler(req, res) {
           .replace(/\s+/g, ' ')
           .trim();
 
-   const fullTitle = `Купити ${productTitle} — ціна, характеристики | Tire Store`;
-    const description = `Замовити ${productTitle} в інтернет-магазині Tire Store. Офіційний дилер, допомога з підбором, доставка по Україні.`;
-    const siteUrl = 'https://tire-store-client.vercel.app';
+   const fullTitle = `Купити ${productTitle} — ціна, характеристики | Tires & Wheels`;
+    const description = `Замовити ${productTitle} в інтернет-магазині Tires & Wheels. Офіційний дилер, допомога з підбором, доставка по Україні.`;
+    const siteUrl = 'https://tireswheels.com.ua';
     const image = product.image || `${siteUrl}/img/og-default.jpg`;
     const canonicalUrl = `${siteUrl}/product/${slug}`;
 

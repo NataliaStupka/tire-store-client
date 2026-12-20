@@ -64,7 +64,7 @@ const Navigation = () => {
     <nav className={s.nav}>
       <div className={s.logoWrap}>
         <NavLink to="/" className={s.logo}>
-          Tires<span className={s.accent}>&</span>wheels
+          Tires<span className={s.accent}>&amp;</span>wheels
         </NavLink>
 
         {userRole === "admin" && (
