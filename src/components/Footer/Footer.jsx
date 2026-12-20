@@ -30,7 +30,7 @@ export const Footer = () => {
           {/* Ліва частина */}
           <div className={s.footerBrand}>
             <h2 className={s.logo}>
-              Tire<span className={s.accent}>S</span>tore
+              Tires<span className={s.accent}>&</span>wheels
             </h2>
 
             <p className={s.footerDescription}>Шини для будь-якої техніки</p>
@@ -91,7 +91,7 @@ export const Footer = () => {
         </div>
 
         <div className={s.footerBottom}>
-          <p>© {new Date().getFullYear()} TireStore. Усі права захищено.</p>
+          <p>© {new Date().getFullYear()} Tires<span className={s.accentAmpersand}>&</span>Wheels. Усі права захищено.</p>
         </div>
       </div>
     </footer>

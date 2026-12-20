@@ -39,7 +39,7 @@
   text-transform: uppercase;
 }
 
-.logo .accent {
+.logo .accent, .accentAmpersand {
   color: var(--color-accent);
 }
 

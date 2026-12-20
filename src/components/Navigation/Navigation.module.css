@@ -30,6 +30,7 @@
   letter-spacing: 0.5px;
   color: var(--white);
   white-space: nowrap; /* ??? */
+  text-transform: uppercase;
   transition: transform 0.2s ease-in-out;
 
   &:hover {
