@@ -83,6 +83,13 @@
   gap: 6px;
 }
 
+.contactGroup,
+.phoneWithIcon {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
 .separator {
   color: rgba(255, 255, 255, 0.4);
 }

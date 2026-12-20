@@ -99,7 +99,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 5px;
+  margin-bottom: 1px;
 }
 
 .contactLink {
@@ -124,24 +124,32 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 5px;
+  /* margin: 0 0 8px; */
+  padding-bottom: 5px;
+  border-bottom: 1px solid #edf0f2;
   font-size: 13px;
   color: var(--color-text-secondary);
+  width: fit-content
 }
 
 .messengerLink {
-  font-weight: 500;
-  color: var(--color-primary);
+  font-weight: 600;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .messengerLink:hover,
 .messengerLink:focus {
-  color: var(--color-primary-hover);
+  /* color: var(--color-primary-hover); */
   text-decoration: underline;
 }
+.viber {
+  color: #7360f2;
+}
 
+.telegram {
+  color: #24a1de;
+}
 .dot {
   color: #cbd5e1;
 }
@@ -413,13 +421,13 @@
     font-weight: 700;
     color: var(--color-primary-hover); 
   }
-   .contactRow {
+   /* .contactRow {
     display: inline-flex;
     margin-right: 14px;
-  }
-   .messengerRow {
+  } */
+   /* .messengerRow {
     margin-top: 4px;
-  }
+  } */
   .image {
     max-height: 260px;
   }

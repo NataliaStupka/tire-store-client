@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 5px;
   font-size: 12px;
   line-height: 1.4;
   color: var(--color-text-secondary);
@@ -15,15 +15,24 @@
   font-weight: 500;
 }
 
-.phonesRow,
-.messengersRow {
+.phonesRow {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 18px;
+}
+.kyivstarBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
 }
 
+.messengersRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 .phone {
   font-weight: 600;
   color: var(--main-text);
@@ -39,10 +48,17 @@
 
 .messenger {
   font-weight: 500;
-  color: var(--color-primary);
+   font-size: 12px;
+  /* color: var(--color-primary); */
   text-decoration: none;
 }
+.viber {
+  color: #7360f2; /* Фірмовий фіолетовий колір Viber */
+}
 
+.telegram {
+  color: #24a1de; /* Фірмовий блакитний колір Telegram */
+}
 .messenger:hover,
 .messenger:focus {
   text-decoration: underline;

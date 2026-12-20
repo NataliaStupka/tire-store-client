@@ -142,15 +142,34 @@ export const ProductDetailsPage = () => {
               />
             </div>
 
+            {/* -----===---  */}
             {/* Блок замовлення та консультації під фото */}
             <div className={s.orderBlock}>
-              <p className={s.orderTitle}>
-                Консультація та замовлення:
-              </p>
+              <p className={s.orderTitle}>Консультація та замовлення:</p>
 
               <div className={s.contactRow}>
                 <a href={CONTACTS.phoneHrefK} className={s.contactLink}>
                   {CONTACTS.phoneDisplayK}
+                </a>
+              </div>
+
+              <div className={s.messengerRow}>
+                <a
+                  href={CONTACTS.viberHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`${s.messengerLink} ${s.viber}`}
+                >
+                  Viber
+                </a>
+                <span className={s.dot}>·</span>
+                <a
+                  href={CONTACTS.telegramHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`${s.messengerLink} ${s.telegram}`}
+                >
+                  Telegram
                 </a>
               </div>
 
@@ -160,29 +179,7 @@ export const ProductDetailsPage = () => {
                 </a>
               </div>
 
-              <div className={s.messengerRow}>
-                <a
-                  href={CONTACTS.viberHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={s.messengerLink}
-                >
-                  Viber
-                </a>
-                <span className={s.dot}>·</span>
-                <a
-                  href={CONTACTS.telegramHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={s.messengerLink}
-                >
-                  Telegram
-                </a>
-              </div>
-
-                <p className={s.metaInfo}>
-                 {CONTACTS.deliveryInfo}
-              </p>
+              <p className={s.metaInfo}>{CONTACTS.deliveryInfo}</p>
             </div>
           </div>
 
