@@ -19,8 +19,8 @@ export const useCategoryProductsPage = () => {
   const dispatch = useDispatch();
   const { item: category } = useParams(); //яка категорія
 
-  const [searchParams, setSearchParams] = useSearchParams()
-  const pageFromUrl = Number(searchParams.get('page')) || 1; // поточна сторінка з URL, якщо її немає —  1
+  const [searchParams, setSearchParams] = useSearchParams();
+  const pageFromUrl = Number(searchParams.get("page")) || 1; // поточна сторінка з URL, якщо її немає —  1
 
   // ---------- STATE ------------ //
 
@@ -37,17 +37,27 @@ export const useCategoryProductsPage = () => {
   const rimsDiameters = useSelector(selectRimsDiameters);
 
   const [selectedDiameter, setSelectedDiameter] = useState(null);
+  const [searchSize, setSearchSize] = useState(""); // Текст пошуку всередині категорії
 
   // ---------- EFFECT ------------ //
+
+// При зміні категорії в URL скидаємо пошук і діаметр
+  useEffect(() => {
+    setSearchSize("");
+    setSelectedDiameter(null);
+  }, [category]);
 
   // завантажуємо всі товари категорії при першому рендері або зміні категорії
   useEffect(() => {
     if (!category) return;
 
+// Якщо введено текст у пошук — шукаємо за ним, інакше за обраним діаметром
+const activeSize = searchSize.trim() || selectedDiameter || undefined;
+
     dispatch(
       fetchProducts({
         category,
-        size: selectedDiameter ?? undefined,
+        size: activeSize,
         page: pageFromUrl,
         target: "CATEGORY", // куди покласти результат
       }),
@@ -56,23 +66,32 @@ export const useCategoryProductsPage = () => {
     if (category === "rims") {
       dispatch(fetchRimsDiameters());
     }
-  }, [dispatch, category, pageFromUrl, selectedDiameter]);
+  }, [dispatch, category, pageFromUrl, selectedDiameter, searchSize]);
 
   // ---------- ACTIONS ------------ //
+const handleSearchSizeChange = (value) => {
+  setSearchSize(value);
+  if(value.trim()) {
+    setSelectedDiameter(null); // Якщо почали вводити розмір вручну, знімаємо кнопку діаметра
+  }
+  setSearchParams({page: '1'})
+}
 
   // клік по діаметру
   const handleDiameterClick = (diameter) => {
     setSelectedDiameter(diameter);
-   setSearchParams({ page: "1" });
+     setSearchSize("");
+    setSearchParams({ page: "1" });
   };
 
   const resetDiameters = () => {
     setSelectedDiameter(null);
+     setSearchSize("");
     setSearchParams({ page: "1" });
   };
 
   const handlePageChange = (pageNum) => {
-     setSearchParams({ page: String(pageNum) });
+    setSearchParams({ page: String(pageNum) });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -84,8 +103,10 @@ export const useCategoryProductsPage = () => {
     isLoading,
     isError,
     selectedDiameter,
+    searchSize,
     totalPages,
     currentPage, // pageNow: currentPage,
+    handleSearchSizeChange,
     handleDiameterClick,
     resetDiameters,
     handlePageChange,

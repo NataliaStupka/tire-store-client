@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useCategoryProductsPage } from "../../hooks/useCategoryProductsPage"; //redux, dispatch, selectors, useParams, useEffect, локальний state, (notFound pagesArray)
 
 import s from "./CategoryProductsPage.module.css";
+import sprite from "../../assets/sprite.svg";
 
 import { ProductsCatalog } from "../../components/ProductsCatalog/ProductsCatalog";
 import LoaderComponent from "../../components/Loader/Loader";
@@ -37,10 +38,12 @@ const CategoryProductsPage = () => {
     products, // ДАТИ ІНШУ НАЗВУ???????
     rimsDiameters,
     selectedDiameter,
+    searchSize,
     isLoading,
     isError,
     totalPages,
     currentPage,
+    handleSearchSizeChange,
     handleDiameterClick,
     resetDiameters,
     handlePageChange,
@@ -56,6 +59,11 @@ const CategoryProductsPage = () => {
   const categoryTitle = categoryTranslation[category] || "Каталог товарів";
   const categoryDesc = categoryDescriptions[category];
 
+  const showSearch =
+    products.length > 0 ||
+    Boolean(searchSize.trim()) ||
+    Boolean(selectedDiameter);
+
   return (
     <main>
       <section className={s.section}>
@@ -67,9 +75,43 @@ const CategoryProductsPage = () => {
 
         <div className="container">
           <div className={s.headerCategory}>
-            <h1 className={s.title}>
-              {categoryTranslation[category] || "Категорія"}
-            </h1>
+            <div className={s.leftHeader}>
+              <h1 className={s.title}>
+                {categoryTranslation[category] || "Категорія"}
+              </h1>
+
+              {showSearch && (
+                <div className={s.categorySearchWrap}>
+                  <input
+                    type="text"
+                    value={searchSize}
+                    onChange={(e) => handleSearchSizeChange(e.target.value)}
+                    placeholder="Пошук за розміром..."
+                    aria-label="Пошук у категорії за розміром"
+                    className={s.categorySearchInput}
+                  />
+                  {searchSize && (
+                    <button
+                      type="button"
+                      onClick={() => handleSearchSizeChange("")}
+                      className={s.clearSearchBtn}
+                      aria-label="Очистити пошук"
+                      title="Очистити"
+                    >
+                      <svg
+                        className={s.clearIcon}
+                        width="14"
+                        height="14"
+                        aria-hidden="true"
+                      >
+                        <use href={`${sprite}#icon-close-cross`} />
+                      </svg>
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+
             <ContactBar />
           </div>
 
