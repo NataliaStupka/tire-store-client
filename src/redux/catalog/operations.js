@@ -14,7 +14,7 @@ export const fetchProducts = createAsyncThunk(
       size = "",
       diameter = null,
       page = 1,
-      perPage = 12,
+      perPage = 20,
       target = "CATEGORY", // target = "куди покласти результат"
     },
     thunkAPI,

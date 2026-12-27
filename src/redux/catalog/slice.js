@@ -24,7 +24,7 @@ const initialState = {
 
   currentPage: 1, //page
   totalPages: 1, //null ?
-  perPage: 12,
+  perPage: 20,
 
   isLoading: false,
   error: null, //error ?
