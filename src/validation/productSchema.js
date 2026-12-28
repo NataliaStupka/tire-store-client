@@ -20,7 +20,7 @@ export const getProductSchema = (formType = "create") =>
       .required("Обов’язкове поле"),
 
     currency: Yup.string()
-      .oneOf(["USD", "EUR", "PLN", "UAH"], "Оберіть коректну валюту")
+      .oneOf(["USD", "EUR", "UAH"], "Оберіть коректну валюту")
       .required("Оберіть валюту"),
 
     size: Yup.string()

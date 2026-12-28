@@ -60,11 +60,6 @@ export const ExchangeRates = () => {
               <span>EUR</span>
               <strong>{formatRate(rates.EUR)}</strong>
             </div>
-
-            <div className={s.rateItem}>
-              <span>PLN</span>
-              <strong>{formatRate(rates.PLN)}</strong>
-            </div>
           </>
         )}
       </div>
@@ -98,11 +93,6 @@ export const ExchangeRates = () => {
               <div className={s.rateItem}>
                 <span>EUR</span>
                 <strong>{formatRate(rates.EUR)}</strong>
-              </div>
-
-              <div className={s.rateItem}>
-                <span>PLN</span>
-                <strong>{formatRate(rates.PLN)}</strong>
               </div>
             </>
           )}

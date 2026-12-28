@@ -110,7 +110,6 @@ export const ProductForm = ({
               <Field className={s.input} as="select" name="currency">
                 <option value="USD">USD — долар США</option>
                 <option value="EUR">EUR — євро</option>
-                <option value="PLN">PLN — польський злотий</option>
                 <option value="UAH">UAH — гривня</option>
               </Field>
               <ErrorMessage

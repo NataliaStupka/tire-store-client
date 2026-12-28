@@ -6,7 +6,6 @@ const initialState = {
   rates: {
     USD: null,
     EUR: null,
-    PLN: null,
   },
   isLoading: false,
   error: null,
